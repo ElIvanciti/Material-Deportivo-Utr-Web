@@ -10,5 +10,16 @@ npm install
 npm run dev
 ```
 
-La integración con la API y las pantallas del Proyecto B se implementarán en
-ramas `feature/*` y se integrarán primero en `develop`.
+## Despliegue SPA
+
+Las rutas de React Router se resuelven desde `index.html` al recargar:
+
+- Vercel utiliza las reglas de reescritura en `vercel.json`.
+- Netlify utiliza `public/_redirects`.
+
+En Vercel, Netlify u otro proveedor, configura las variables de entorno
+`VITE_API_URL` y `VITE_API_APP_TOKEN` antes de generar la compilación con
+`npm run build`.
+
+Los cambios se trabajan en ramas `feature/*` y se integran primero en
+`develop`.

@@ -33,9 +33,16 @@ contener una credencial que necesite mantenerse secreta.
 - Panel ADMIN para artículos, devoluciones y gestión de roles.
 - Manejo del token de aplicación `x-api-token`, errores HTTP 401 y 403.
 
-Las rutas SPA se reescriben a `index.html` para despliegues en Vercel y
-Netlify. Configura `VITE_API_URL` y `VITE_API_APP_TOKEN` también en las
-variables de entorno del proveedor de despliegue.
+## Despliegue SPA
+
+Las rutas de React Router se resuelven desde `index.html` al recargar:
+
+- Vercel utiliza las reglas de reescritura en `vercel.json`.
+- Netlify utiliza `public/_redirects`.
+
+En Vercel, Netlify u otro proveedor, configura las variables de entorno
+`VITE_API_URL` y `VITE_API_APP_TOKEN` antes de generar la compilación con
+`npm run build`.
 
 ## GitFlow
 

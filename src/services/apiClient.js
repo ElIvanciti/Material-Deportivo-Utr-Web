@@ -56,8 +56,15 @@ export async function apiFetch(path, options = {}) {
     }
   }
   if (!response.ok) {
+    const validationMessages = Array.isArray(data?.errors)
+      ? data.errors
+        .map((item) => (typeof item?.mensaje === "string" ? item.mensaje.trim() : ""))
+        .filter(Boolean)
+      : [];
     throw new ApiError(
-      data?.message || `Error de API (${response.status}).`,
+      validationMessages.length
+        ? validationMessages.join(" ")
+        : data?.message || `Error de API (${response.status}).`,
       response.status,
     );
   }

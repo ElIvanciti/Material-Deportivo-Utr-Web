@@ -29,6 +29,10 @@ export default function RegisterPage() {
       setError("Completa todos los campos.");
       return;
     }
+    if (form.password.length < 6) {
+      setError("La contraseña debe tener al menos 6 caracteres");
+      return;
+    }
     if (form.password !== form.confirmPassword) {
       setError("Las contraseñas no coinciden.");
       return;
